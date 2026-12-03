@@ -149,21 +149,23 @@ export default function HomePage({
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <button
-              onClick={() => onNavigate('dashboard')}
-              className="flex items-center gap-2 bg-cyan-500 hover:bg-cyan-600 text-white font-semibold rounded-xl px-8 py-3.5 text-sm transition-all shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 cursor-pointer w-full sm:w-auto justify-center"
+            <a
+              href="/dashboard"
+              onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; e.preventDefault(); onNavigate('dashboard'); }}
+              className="flex items-center gap-2 bg-cyan-500 hover:bg-cyan-600 text-white font-semibold rounded-xl px-8 py-3.5 text-sm transition-all shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 cursor-pointer w-full sm:w-auto justify-center no-underline"
             >
               <Calculator className="w-4 h-4" />
               Launch Calculator
               <ArrowRight className="w-4 h-4" />
-            </button>
-            <button
-              onClick={() => onNavigate('education')}
-              className="flex items-center gap-2 bg-gray-800/60 hover:bg-gray-700/60 border border-gray-700 text-gray-300 hover:text-white font-medium rounded-xl px-8 py-3.5 text-sm transition-all cursor-pointer w-full sm:w-auto justify-center"
+            </a>
+            <a
+              href="/learn"
+              onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; e.preventDefault(); onNavigate('education'); }}
+              className="flex items-center gap-2 bg-gray-800/60 hover:bg-gray-700/60 border border-gray-700 text-gray-300 hover:text-white font-medium rounded-xl px-8 py-3.5 text-sm transition-all cursor-pointer w-full sm:w-auto justify-center no-underline"
             >
               <BookOpen className="w-4 h-4" />
               Learn About Staking
-            </button>
+            </a>
           </div>
 
           {/* Trust badges */}
