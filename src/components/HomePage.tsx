@@ -150,8 +150,8 @@ export default function HomePage({
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <a
-              href="/dashboard"
-              onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; e.preventDefault(); onNavigate('dashboard'); }}
+              href="/calculator"
+              onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; e.preventDefault(); onNavigate('calculator'); }}
               className="flex items-center gap-2 bg-cyan-500 hover:bg-cyan-600 text-white font-semibold rounded-xl px-8 py-3.5 text-sm transition-all shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 cursor-pointer w-full sm:w-auto justify-center no-underline"
             >
               <Calculator className="w-4 h-4" />
@@ -471,14 +471,15 @@ export default function HomePage({
               Start projecting your ATOM returns in seconds. No signup, no wallet connection,
               no data collection — just pure math.
             </p>
-            <button
-              onClick={() => onNavigate('dashboard')}
-              className="inline-flex items-center gap-2 bg-white text-cyan-700 hover:bg-cyan-50 font-bold rounded-xl px-8 py-3.5 text-sm transition-all shadow-xl cursor-pointer"
+            <a
+              href="/dashboard"
+              onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; e.preventDefault(); onNavigate('dashboard'); }}
+              className="inline-flex items-center gap-2 bg-white text-cyan-700 hover:bg-cyan-50 font-bold rounded-xl px-8 py-3.5 text-sm transition-all shadow-xl cursor-pointer no-underline"
             >
               <Calculator className="w-4 h-4" />
               Open the Calculator
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </a>
           </div>
         </div>
       </section>
