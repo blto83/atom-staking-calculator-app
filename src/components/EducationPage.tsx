@@ -274,9 +274,10 @@ export default function EducationPage({ onNavigate }: Props) {
       </div>
 
       {/* Featured Article Spotlight at Top */}
-      <div
-        onClick={() => handleArticleClick(featuredArticle.slug)}
-        className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-cyan-50 via-indigo-50/40 to-slate-50 dark:from-cyan-950/70 dark:via-slate-900/95 dark:to-indigo-950/70 border border-cyan-200 dark:border-cyan-500/30 p-6 sm:p-8 hover:border-cyan-400 dark:hover:border-cyan-400 transition-all duration-300 cursor-pointer group flex flex-col lg:flex-row gap-6 items-center shadow-xl shadow-cyan-500/5 hover:shadow-cyan-500/10"
+      <a
+        href={`/learn/${featuredArticle.slug}`}
+        onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; e.preventDefault(); handleArticleClick(featuredArticle.slug); }}
+        className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-cyan-50 via-indigo-50/40 to-slate-50 dark:from-cyan-950/70 dark:via-slate-900/95 dark:to-indigo-950/70 border border-cyan-200 dark:border-cyan-500/30 p-6 sm:p-8 hover:border-cyan-400 dark:hover:border-cyan-400 transition-all duration-300 cursor-pointer group flex flex-col lg:flex-row gap-6 items-center shadow-xl shadow-cyan-500/5 hover:shadow-cyan-500/10 no-underline"
       >
         <div className="absolute top-0 right-0 w-64 h-64 bg-cyan-500/10 dark:bg-cyan-500/5 rounded-full blur-3xl pointer-events-none" />
         <div className={`w-20 h-20 sm:w-32 sm:h-32 rounded-2xl flex items-center justify-center shrink-0 text-4xl sm:text-6xl bg-gradient-to-br ${featuredArticle.thumbnailGradient} border shadow-sm`}>
@@ -300,7 +301,7 @@ export default function EducationPage({ onNavigate }: Props) {
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </div>
         </div>
-      </div>
+      </a>
 
       {/* Categories and Search Bar */}
       <div className="flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4 border-t border-gray-800/50 pt-6">
