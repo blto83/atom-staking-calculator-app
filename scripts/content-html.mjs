@@ -137,8 +137,15 @@ export function renderBlockToHtml(block) {
       return `<p>${escapeHtml(block.prefix)} <a href="/learn/${escapeHtml(block.articleSlug)}">${escapeHtml(block.linkText)}</a>${space}${escapeHtml(block.suffix)}</p>`;
     }
     case 'calculator-cta': {
-      const space = block.suffix && !/^[.,;:!?]/.test(block.suffix) ? ' ' : '';
-      return `<p>${escapeHtml(block.prefix)} <a href="/calculator">ATOM Staking Calculator</a>${space}${escapeHtml(block.suffix)}</p>`;
+      const phrase = 'ATOM Staking Calculator';
+      const space = block.suffix && !/^[.,;:!?]/.test(block.suffix) && block.prefix && !/\s$/.test(block.prefix) ? ' ' : '';
+      if (block.prefix.includes(phrase) || block.suffix.includes(phrase)) {
+        const combined = block.prefix + space + block.suffix;
+        const idx = combined.indexOf(phrase);
+        return `<p>${escapeHtml(combined.slice(0, idx))}<a href="/calculator">${escapeHtml(phrase)}</a>${escapeHtml(combined.slice(idx + phrase.length))}</p>`;
+      }
+      const space2 = block.suffix && !/^[.,;:!?]/.test(block.suffix) ? ' ' : '';
+      return `<p>${escapeHtml(block.prefix)} <a href="/calculator">ATOM Staking Calculator</a>${space2}${escapeHtml(block.suffix)}</p>`;
     }
     default:
       throw new Error(`Unknown content block type: ${block.type}`);

@@ -188,7 +188,26 @@ export default function ArticleBody({ blocks, onNavigate, onArticleClick }: Prop
               </p>
             );
 
-          case 'calculator-cta':
+          case 'calculator-cta': {
+            const phrase = 'ATOM Staking Calculator';
+            const space = block.suffix && !/^[.,;:!?]/.test(block.suffix) && block.prefix && !/\s$/.test(block.prefix) ? ' ' : '';
+            if (block.prefix.includes(phrase) || block.suffix.includes(phrase)) {
+              const combined = block.prefix + space + block.suffix;
+              const idx = combined.indexOf(phrase);
+              return (
+                <p key={index}>
+                  {combined.slice(0, idx)}
+                  <a
+                    href="/calculator"
+                    onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; e.preventDefault(); onNavigate?.('calculator'); }}
+                    className="text-cyan-600 dark:text-cyan-400 no-underline hover:underline font-bold cursor-pointer"
+                  >
+                    {phrase}
+                  </a>
+                  {combined.slice(idx + phrase.length)}
+                </p>
+              );
+            }
             return (
               <p key={index}>
                 {block.prefix}{' '}
@@ -202,6 +221,7 @@ export default function ArticleBody({ blocks, onNavigate, onArticleClick }: Prop
                 {block.suffix}
               </p>
             );
+          }
 
           default:
             return null;
