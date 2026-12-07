@@ -30,6 +30,7 @@ import { commonAtomStakingMistakesAndHowToAvoidThem } from '../content/common-at
 import { whyAtomStakingRewardsChangeInflationBondedRatioApr } from '../content/why-atom-staking-rewards-change-inflation-bonded-ratio-apr';
 import { howToUnstakeAtomStepByStepUndelegatingGuide } from '../content/how-to-unstake-atom-step-by-step-undelegating-guide';
 import { howToClaimAtomStakingRewardsWhenAndWhetherToRestake } from '../content/how-to-claim-atom-staking-rewards-when-and-whether-to-restake';
+import { whatHappensWhenACosmosValidatorIsJailed } from '../content/what-happens-when-a-cosmos-validator-is-jailed-what-atom-stakers-should-do';
 
 interface Props {
   onNavigate: (page: string) => void;
@@ -61,6 +62,7 @@ const ARTICLE_CONTENT: Record<string, ContentBlock[]> = {
   'why-atom-staking-rewards-change-inflation-bonded-ratio-apr': whyAtomStakingRewardsChangeInflationBondedRatioApr,
   'how-to-unstake-atom-step-by-step-undelegating-guide': howToUnstakeAtomStepByStepUndelegatingGuide,
   'how-to-claim-atom-staking-rewards-when-and-whether-to-restake': howToClaimAtomStakingRewardsWhenAndWhetherToRestake,
+  'what-happens-when-a-cosmos-validator-is-jailed-what-atom-stakers-should-do': whatHappensWhenACosmosValidatorIsJailed,
 };
 
 export default function EducationPage({ onNavigate }: Props) {

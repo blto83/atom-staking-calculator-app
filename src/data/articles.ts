@@ -404,6 +404,21 @@ export const ARTICLES: Article[] = [
     seoDescription: 'Learn how ATOM staking rewards accrue, how to claim them in your wallet, and when claiming and restaking is worth the fee.',
     featured: false,
   },
+  {
+    id: '26',
+    slug: 'what-happens-when-a-cosmos-validator-is-jailed-what-atom-stakers-should-do',
+    title: 'What Happens When Your Cosmos Validator Is Jailed? What ATOM Stakers Should Do',
+    excerpt: 'Your validator was jailed. See what jailing means for your ATOM, what it costs, and when to wait or redelegate.',
+    category: 'Risk & Safety',
+    author: 'ATOM Staking Calculator Team',
+    date: 'December 7, 2026',
+    readTime: '11 min read',
+    thumbnailGradient: 'from-red-500/20 via-orange-500/20 to-yellow-500/20 border-red-500/30',
+    emoji: '⛓️',
+    seoTitle: 'Jailed Cosmos Validator: What ATOM Stakers Should Do',
+    seoDescription: 'Your validator was jailed. See what jailing means for your ATOM, what it costs, and when to wait or redelegate.',
+    featured: false,
+  },
 ];
 
 /**

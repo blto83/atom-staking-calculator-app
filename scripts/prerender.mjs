@@ -247,7 +247,7 @@ async function validateBuild(articles) {
       }
       if (!article.firstH2Text) {
         errors.push(`Article "${article.slug}" has no first <h2> heading in its content blocks`);
-      } else if (!articleHtml.includes(`<h2>${article.firstH2Text}</h2>`)) {
+      } else if (!articleHtml.includes(`<h2>${article.firstH2Text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')}</h2>`)) {
         errors.push(`Article "${article.slug}" first <h2> text mismatch: expected "${article.firstH2Text}"`);
       }
       const internalLinkCount = (articleHtml.match(/href="(\/learn\/|\/calculator)/g) || []).length;
@@ -416,9 +416,16 @@ function validateInjectedArticleHtml(slug, html, article) {
     throw new Error(`Article "${slug}": injected <h1> title does not match article title.\n  expected: "${article.title}"\n  found:    "${decodedTitle}"`);
   }
 
+  const unescapeHtml = (s) => s
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
   const firstHeadingBlockMatch = html.match(/<h2[^>]*>([\s\S]*?)<\/h2>/);
-  const firstH2Text = firstHeadingBlockMatch ? firstHeadingBlockMatch[1].replace(/<[^>]+>/g, '').trim() : null;
-  if (!firstH2Text || !html.includes(`<h2>${firstH2Text}</h2>`) || !article.firstH2Text || article.firstH2Text !== firstH2Text) {
+  const firstH2Text = firstHeadingBlockMatch ? unescapeHtml(firstHeadingBlockMatch[1].replace(/<[^>]+>/g, '').trim()) : null;
+  const firstH2Escaped = firstH2Text ? firstH2Text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;') : null;
+  if (!firstH2Text || !html.includes(`<h2>${firstH2Escaped}</h2>`) || !article.firstH2Text || article.firstH2Text !== firstH2Text) {
     throw new Error(`Article "${slug}": first <h2> text mismatch or missing (found: "${firstH2Text}")`);
   }
 
