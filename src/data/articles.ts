@@ -419,6 +419,21 @@ export const ARTICLES: Article[] = [
     seoDescription: 'Your validator was jailed. See what jailing means for your ATOM, what it costs, and when to wait or redelegate.',
     featured: false,
   },
+  {
+    id: '27',
+    slug: 'how-often-to-claim-and-restake-atom-rewards-fee-break-even-by-stake-size',
+    title: 'How Often Should You Claim and Restake ATOM? A Fee Break-Even Guide by Stake Size',
+    excerpt: 'How often should you claim and restake ATOM? See fee break-even tables for stakes from 50 to 10,000 ATOM.',
+    category: 'APR / APY Education',
+    author: 'ATOM Staking Calculator Team',
+    date: 'December 10, 2026',
+    readTime: '10 min read',
+    thumbnailGradient: 'from-teal-500/20 via-cyan-500/20 to-emerald-500/20 border-teal-500/30',
+    emoji: '⏱️',
+    seoTitle: 'ATOM Claim Frequency: Fee Break-Even by Stake Size',
+    seoDescription: 'How often should you claim and restake ATOM? See fee break-even tables for stakes from 50 to 10,000 ATOM.',
+    featured: false,
+  },
 ];
 
 /**
