@@ -32,6 +32,7 @@ import { howToUnstakeAtomStepByStepUndelegatingGuide } from '../content/how-to-u
 import { howToClaimAtomStakingRewardsWhenAndWhetherToRestake } from '../content/how-to-claim-atom-staking-rewards-when-and-whether-to-restake';
 import { whatHappensWhenACosmosValidatorIsJailed } from '../content/what-happens-when-a-cosmos-validator-is-jailed-what-atom-stakers-should-do';
 import { howOftenToClaimAndRestakeAtomRewards } from '../content/how-often-to-claim-and-restake-atom-rewards-fee-break-even-by-stake-size';
+import { cosmosHubProposal1063AtomIssuanceCut } from '../content/cosmos-hub-proposal-1063-atom-issuance-cut-what-it-means-for-staking-rewards';
 
 interface Props {
   onNavigate: (page: string) => void;
@@ -65,6 +66,7 @@ const ARTICLE_CONTENT: Record<string, ContentBlock[]> = {
   'how-to-claim-atom-staking-rewards-when-and-whether-to-restake': howToClaimAtomStakingRewardsWhenAndWhetherToRestake,
   'what-happens-when-a-cosmos-validator-is-jailed-what-atom-stakers-should-do': whatHappensWhenACosmosValidatorIsJailed,
   'how-often-to-claim-and-restake-atom-rewards-fee-break-even-by-stake-size': howOftenToClaimAndRestakeAtomRewards,
+  'cosmos-hub-proposal-1063-atom-issuance-cut-what-it-means-for-staking-rewards': cosmosHubProposal1063AtomIssuanceCut,
 };
 
 export default function EducationPage({ onNavigate }: Props) {

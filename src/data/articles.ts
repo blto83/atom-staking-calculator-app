@@ -434,6 +434,21 @@ export const ARTICLES: Article[] = [
     seoDescription: 'How often should you claim and restake ATOM? See fee break-even tables for stakes from 50 to 10,000 ATOM.',
     featured: false,
   },
+  {
+    id: '28',
+    slug: 'cosmos-hub-proposal-1063-atom-issuance-cut-what-it-means-for-staking-rewards',
+    title: 'Cosmos Hub Proposal 1063: What the 22% ATOM Issuance Cut Means for Staking Rewards',
+    excerpt: 'Cosmos Hub Proposal 1063 cut ATOM issuance by about 22%. See what it means for staking rewards by stake size.',
+    category: 'APR / APY Education',
+    author: 'ATOM Staking Calculator Team',
+    date: 'December 14, 2026',
+    readTime: '9 min read',
+    thumbnailGradient: 'from-blue-500/20 via-cyan-500/20 to-indigo-500/20 border-blue-500/30',
+    emoji: '📜',
+    seoTitle: 'ATOM Issuance Cut: What Proposal 1063 Means for Stakers',
+    seoDescription: 'Cosmos Hub Proposal 1063 cut ATOM issuance by about 22%. See what it means for staking rewards by stake size.',
+    featured: false,
+  },
 ];
 
 /**
