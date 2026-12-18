@@ -449,6 +449,21 @@ export const ARTICLES: Article[] = [
     seoDescription: 'Cosmos Hub Proposal 1063 cut ATOM issuance by about 22%. See what it means for staking rewards by stake size.',
     featured: false,
   },
+  {
+    id: '29',
+    slug: 'how-to-unstake-latom-veno-finance-liquid-atom-wait-fees-and-exit-options',
+    title: 'How to Unstake LATOM on Veno Finance: Wait Time, Fees, and Exit Options',
+    excerpt: 'How to unstake LATOM from Veno Finance: the up-to-24-day wait, 0.2% fee, the claim NFT, and faster exit options.',
+    category: 'APR / APY Education',
+    author: 'ATOM Staking Calculator Team',
+    date: 'December 18, 2026',
+    readTime: '9 min read',
+    thumbnailGradient: 'from-violet-500/20 via-fuchsia-500/20 to-pink-500/20 border-violet-500/30',
+    emoji: '💧',
+    seoTitle: 'Unstake LATOM on Veno: Wait Time, Fees, Exit Options',
+    seoDescription: 'How to unstake LATOM from Veno Finance: the up-to-24-day wait, 0.2% fee, the claim NFT, and faster exit options.',
+    featured: false,
+  },
 ];
 
 /**

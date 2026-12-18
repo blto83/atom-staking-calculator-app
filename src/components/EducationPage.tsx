@@ -33,6 +33,7 @@ import { howToClaimAtomStakingRewardsWhenAndWhetherToRestake } from '../content/
 import { whatHappensWhenACosmosValidatorIsJailed } from '../content/what-happens-when-a-cosmos-validator-is-jailed-what-atom-stakers-should-do';
 import { howOftenToClaimAndRestakeAtomRewards } from '../content/how-often-to-claim-and-restake-atom-rewards-fee-break-even-by-stake-size';
 import { cosmosHubProposal1063AtomIssuanceCut } from '../content/cosmos-hub-proposal-1063-atom-issuance-cut-what-it-means-for-staking-rewards';
+import { howToUnstakeLatomVenoFinance } from '../content/how-to-unstake-latom-veno-finance-liquid-atom-wait-fees-and-exit-options';
 
 interface Props {
   onNavigate: (page: string) => void;
@@ -67,6 +68,7 @@ const ARTICLE_CONTENT: Record<string, ContentBlock[]> = {
   'what-happens-when-a-cosmos-validator-is-jailed-what-atom-stakers-should-do': whatHappensWhenACosmosValidatorIsJailed,
   'how-often-to-claim-and-restake-atom-rewards-fee-break-even-by-stake-size': howOftenToClaimAndRestakeAtomRewards,
   'cosmos-hub-proposal-1063-atom-issuance-cut-what-it-means-for-staking-rewards': cosmosHubProposal1063AtomIssuanceCut,
+  'how-to-unstake-latom-veno-finance-liquid-atom-wait-fees-and-exit-options': howToUnstakeLatomVenoFinance,
 };
 
 export default function EducationPage({ onNavigate }: Props) {
